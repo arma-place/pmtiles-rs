@@ -197,7 +197,7 @@ impl<R: RTraits> TileManager<R> {
             .tile_by_id
             .into_iter()
             .collect::<Vec<(u64, TileManagerTile)>>();
-        id_tile.sort_by(|a, b| a.0.cmp(&b.0));
+        id_tile.sort_by_key(|a| a.0);
 
         let mut entries = Vec::<Entry>::new();
         let mut data = Vec::<u8>::new();
